@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rock, Paper, Scissors</title>
+</head>
+<script>
+    async function play(choice){
+        let comp = Math.floor(Math.random()*2); //0-rock, 1-paper, 2-scissors
+        let res;
+        if(choice === 'Rock'){
+            if(comp === 0)
+                res ='Draw';
+            else if(comp === 1)
+                res = 'Loss';
+            else
+                res = 'Win';
+        }
+        else if(choice === 'Paper'){
+            if(comp === 0)
+                res ='Win';
+            else if(comp === 1)
+                res = 'Draw';
+            else
+                res = 'Loss';
+        }
+        else {
+            if(comp === 0)
+                res ='Loss';
+            else if(comp === 1)
+                res = 'Win';
+            else
+                res = 'Draw';
+        }
+        let url;
+        if(res === 'Win')
+            url = "http://localhost:8080/score/wins";
+        else if(res === 'Loss')
+            url = "http://localhost:8080/score/losses";
+        else
+            url = "http://localhost:8080/score/draws";
+        const response = await fetch(url, {method: "POST"});
+        console.log("RESPONSE:", response);
+        const score = await response.json();
+        console.log("SCORE:",score);
+        document.getElementById("result").innerHTML = res;
+        document.getElementById("wins").innerHTML = score["wins"];
+        document.getElementById("draws").innerHTML = score["draws"];
+        document.getElementById("losses").innerHTML = score["losses"];
+    }
+</script>
+<body>
+<h1 style="text-align: center">Rock, Paper, Scissors</h1>
+<p>What's your choice?</p>
+<div style="display: flex; justify-content: space-between; max-width:50dvh">
+    <a href="#" onclick="play('Rock')">Rock</a>
+    <a href="#" onclick="play('Paper')">Paper</a>
+    <a href="#" onclick="play('Scissors')">Scissors</a>
+</div>
+<hr/>
+<span>The result is a</span>
+<span id="result"></span>
+<div style="display: flex; justify-content: space-between; max-width:50dvh">
+    <p>
+        <span>Wins: </span>
+        <span id="wins"></span>
+    </p>
+    <p>
+        <span>Draws:</span>
+        <span id="draws"></span>
+    </p>
+    <p>
+        <span>Losses:</span>
+        <span id="losses"></span>
+    </p>
+</div>
+</body>
+</html>
